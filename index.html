@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dff4d7">
+  <title>My boii ♡</title>
+  <style>
+    :root {
+      --green: #397b4d;
+      --deep: #245a38;
+      --mint: #e8f7df;
+      --pale: #f6fbea;
+      --lime: #c9e99b;
+      --ink: #254432;
+      --white: #fffef8;
+      --shadow: 0 12px 35px rgba(47, 99, 59, .12);
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 8% 8%, #d9f0c7 0 8%, transparent 8.5%),
+        radial-gradient(circle at 93% 25%, #e6f5d8 0 7%, transparent 7.5%),
+        var(--pale);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .nav {
+      position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between;
+      align-items: center; gap: 16px; padding: 14px max(5vw, 18px);
+      background: rgba(246,251,234,.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid #d9eacb;
+    }
+    .brand { font-weight: 900; color: var(--deep); letter-spacing: .3px; }
+    .navlinks { display: flex; gap: 18px; flex-wrap: wrap; font-size: .9rem; color: #477253; }
+    .navlinks a:hover { color: #1c492d; text-decoration: underline; }
+    .wrap { width: min(1050px, 90%); margin: auto; }
+    .hero { min-height: 78vh; display: grid; place-items: center; text-align: center; padding: 70px 0 55px; }
+    .hero-card {
+      position: relative; max-width: 780px; padding: clamp(30px, 6vw, 64px);
+      background: rgba(255,254,248,.88); border: 2px solid #d6eac9;
+      border-radius: 34px; box-shadow: var(--shadow);
+    }
+    .eyebrow { color: #6b9b60; font-size: .8rem; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; }
+    h1 { color: var(--deep); font-size: clamp(3rem, 10vw, 6.5rem); line-height: .95; margin: 14px 0; letter-spacing: -4px; }
+    h2 { color: var(--deep); font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0 0 12px; }
+    h3 { color: var(--deep); margin: 0 0 8px; }
+    p { line-height: 1.7; }
+    .subtitle { max-width: 540px; margin: 18px auto 26px; color: #57745e; font-size: 1.08rem; }
+    .btn {
+      display: inline-block; border: 0; cursor: pointer; border-radius: 999px;
+      background: var(--green); color: white; padding: 13px 22px; font-weight: 800;
+      box-shadow: 0 6px 0 #245a38; transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #245a38; }
+    .btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #245a38; }
+    .float { position: absolute; font-size: 2rem; animation: bob 3s ease-in-out infinite; }
+    .f1 { top: 12%; left: 8%; } .f2 { top: 20%; right: 8%; animation-delay: .8s; }
+    .f3 { bottom: 12%; right: 13%; animation-delay: 1.3s; }
+    @keyframes bob { 50% { transform: translateY(-10px) rotate(8deg); } }
+    section { padding: 65px 0; }
+    .section-head { text-align: center; margin-bottom: 28px; }
+    .section-head p { margin: 6px auto; max-width: 600px; color: #66816b; }
+    .panel { background: var(--white); border: 1px solid #dcebd1; border-radius: 24px; padding: 26px; box-shadow: var(--shadow); }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .story-card { background: #eff8e8; border-radius: 20px; padding: 22px; border: 1px dashed #b6d49e; }
+    .story-card .num { color: #77a76b; font-weight: 900; font-size: .8rem; letter-spacing: 1px; }
+    .letter-wrap { max-width: 700px; margin: auto; text-align: center; }
+    .envelope {
+      margin: 24px auto; width: min(290px, 80vw); height: 185px; border: 0; cursor: pointer;
+      border-radius: 14px; background: #cce8b4; position: relative; box-shadow: var(--shadow);
+      color: var(--deep); font-size: 3.2rem; transition: transform .2s;
+    }
+    .envelope:hover { transform: rotate(-2deg) scale(1.03); }
+    .envelope span { display: block; font-size: .95rem; font-weight: 900; margin-top: 5px; }
+    .letter {
+      display: none; text-align: left; background: #fffef8; border: 1px solid #dcebd1;
+      padding: 26px; border-radius: 18px; line-height: 1.8; white-space: pre-line;
+    }
+    .letter.show { display: block; animation: appear .35s ease; }
+    @keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .reason {
+      min-height: 135px; border: 1px solid #cfe4bd; border-radius: 20px; background: #eff8e8;
+      padding: 18px; cursor: pointer; color: var(--deep); font-weight: 800; text-align: center;
+      transition: transform .2s, background .2s;
+    }
+    .reason:hover { transform: translateY(-4px) rotate(-1deg); background: #e2f2d5; }
+    .reason small { display: block; font-weight: 500; color: #68836b; margin-top: 9px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .photo {
+      aspect-ratio: 1 / 1; border: 2px dashed #a8ca91; border-radius: 20px;
+      background: linear-gradient(145deg, #e4f3d8, #f8fbea); display: grid; place-items: center;
+      text-align: center; padding: 12px; color: #63845d; overflow: hidden;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+    .photo input { width: 100%; font-size: .72rem; margin-top: 8px; }
+
+    .gallery { display:grid; grid-template-columns:1fr 1.25fr 1fr; align-items:center; gap:18px; }
+    .gallery-item { position:relative; display:block; width:100%; padding:10px; border:1px solid #cfe4bd; border-radius:22px; background:#fffef8; box-shadow:var(--shadow); cursor:pointer; transition:transform .25s ease, box-shadow .25s ease; }
+    .gallery-item:hover,.gallery-item:focus-visible { transform:translateY(-7px) rotate(-1deg); box-shadow:0 18px 38px rgba(47,99,59,.2); outline:2px solid #8fbd77; }
+    .gallery-item img { display:block; width:100%; height:230px; object-fit:cover; border-radius:15px; }
+    .conversation-photo { transform:scale(1.04); z-index:1; }
+    .conversation-photo img { height:360px; object-fit:contain; background:#263329; }
+    .conversation-photo:hover { transform:scale(1.07) translateY(-5px); }
+    .photo-caption { display:block; padding:12px 5px 5px; color:#547657; font-size:.88rem; font-weight:800; text-align:center; }
+    .lightbox { display:none; position:fixed; inset:0; z-index:30; background:rgba(20,38,25,.92); padding:65px 18px 25px; align-items:center; justify-content:center; flex-direction:column; }
+    .lightbox.open { display:flex; animation:appear .2s ease; }
+    .lightbox img { max-width:min(92vw,900px); max-height:78vh; object-fit:contain; border-radius:12px; }
+    .lightbox p { color:#f4ffe9; text-align:center; }
+    .lightbox-close { position:absolute; top:14px; right:22px; border:0; background:transparent; color:white; font-size:2.8rem; cursor:pointer; }
+
+    .countbox { max-width: 720px; margin: auto; text-align: center; }
+    .countdown { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 25px 0; }
+    .time { min-width: 105px; padding: 18px 12px; background: #eaf6df; border: 1px solid #cfe4bd; border-radius: 18px; }
+    .time strong { display: block; font-size: 2rem; color: var(--deep); }
+    .time span { font-size: .78rem; color: #6b896c; text-transform: uppercase; letter-spacing: 1px; }
+    .date-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 15px; }
+    input[type="date"] { border: 1px solid #bdd7a9; background: white; border-radius: 999px; padding: 11px 14px; color: var(--ink); }
+    .surprise { text-align: center; max-width: 700px; margin: auto; }
+    #surpriseText { min-height: 60px; font-size: 1.15rem; color: var(--deep); font-weight: 800; margin: 22px 0; }
+    footer { text-align: center; padding: 35px 15px 50px; color: #72906e; }
+    .tiny { font-size: .82rem; color: #789078; }
+    @media (max-width: 680px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      .navlinks { gap: 10px 14px; font-size: .82rem; }
+      .story-grid { grid-template-columns: 1fr; }
+      .reasons { grid-template-columns: repeat(2, 1fr); }
+      .gallery { grid-template-columns:1fr; max-width:440px; margin:auto; }
+      .conversation-photo { transform:none; }
+      .conversation-photo:hover { transform:translateY(-5px); }
+      .gallery-item img { height:250px; }
+      .conversation-photo img { height:390px; }
+      h1 { letter-spacing: -2px; }
+      section { padding: 48px 0; }
+    }
+    /* phone-friendly refinements */
+
+    html { scroll-padding-top: 90px; }
+    .letter { overflow-wrap: anywhere; }
+    .navlinks a { padding: 6px 2px; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #8fbd77; outline-offset: 4px; }
+    @media (max-width: 680px) {
+      .nav { position: sticky; padding: 10px 16px; gap: 8px; }
+      .navlinks {
+        width: 100%; display: flex; flex-wrap: nowrap; overflow-x: auto;
+        gap: 8px 18px; padding: 2px 1px 7px; white-space: nowrap;
+        -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+      }
+      .navlinks a { flex: 0 0 auto; }
+      .wrap { width: min(100% - 30px, 520px); }
+      .hero { min-height: 70svh; padding: 38px 0; }
+      .hero-card { width: 100%; padding: 38px 20px; border-radius: 25px; }
+      h1 { font-size: clamp(2.8rem, 15vw, 4.5rem); overflow-wrap: anywhere; }
+      h2 { font-size: clamp(1.65rem, 8vw, 2.2rem); }
+      .subtitle { font-size: 1rem; }
+      section { padding: 42px 0; }
+      .panel { padding: 20px 16px; }
+      .story-card { padding: 19px; }
+      .letter-wrap { width: min(100% - 30px, 620px); }
+      .envelope { height: 150px; width: min(260px, 85vw); margin: 18px auto; }
+      .letter { padding: 19px 17px; font-size: .96rem; line-height: 1.75; border-radius: 15px; }
+      .reasons { grid-template-columns: 1fr; }
+      .reason { min-height: 0; padding: 18px 16px; }
+      .gallery { grid-template-columns: 1fr; width: 100%; max-width: 440px; margin: auto; }
+      .gallery-item { padding: 8px; }
+      .gallery-item img { height: auto; max-height: 340px; aspect-ratio: 4 / 3; object-fit: cover; }
+      .conversation-photo { transform: none; }
+      .conversation-photo:hover { transform: translateY(-4px); }
+      .conversation-photo img { height: auto; max-height: 520px; aspect-ratio: auto; object-fit: contain; }
+      .lightbox { padding: 60px 12px 20px; }
+      .lightbox img { max-width: 96vw; max-height: 78svh; }
+      .btn { max-width: 100%; }
+      footer { padding-bottom: 35px; }
+    }
+    @media (max-width: 360px) {
+      .navlinks { font-size: .78rem; gap: 8px 13px; }
+      .letter { padding: 16px 14px; font-size: .91rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="#home">🍀 My boii</a>
+    <div class="navlinks">
+      <a href="#story">Our story</a><a href="#letters">Letters</a><a href="#reasons">Reasons</a>
+      <a href="#gallery">Gallery</a><a href="#surprise">Surprise</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero wrap" id="home">
+      <div class="hero-card">
+        <span class="float f1">🍃</span><span class="float f2">💚</span><span class="float f3">⭐</span>
+        <div class="eyebrow">a tiny corner of the internet, just for you</div>
+        <h1>My boii</h1>
+        <p class="subtitle">Hi, my boii. I made this little place for you — a collection of stories, words, memories, and reminders that you're loved.</p>
+        <a class="btn" href="#story">Come on in ♡</a>
+        <p class="tiny">made with love, just for you</p>
+      </div>
+    </header>
+
+    <section id="story">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">chapter one</div><h2>Our Little Story 🍀</h2><p>Every lovely story has a beginning. Here's a little space for ours.</p></div>
+        <div class="story-grid">
+          <article class="story-card"><div class="num">01 · THE BEGINNING</div><h3>Where it started</h3><p>It all started with a mutual friend and a group chat (GC). You initially thought I was straight, which was why you felt comfortable talking to me. Funny how that little beginning led us here, tiba?</p></article>
+          <article class="story-card"><div class="num">02 · THE LITTLE THINGS</div><h3>Things I'll keep</h3><p>The conversations, the jokes, the random updates, and the ordinary moments that became special because they included you.</p></article>
+          <article class="story-card"><div class="num">03 · THROUGH THE DISTANCE</div><h3>Even from afar</h3><p>We may not always be in the same place, but I'm grateful we get to share pieces of our days with each other.</p></article>
+          <article class="story-card"><div class="num">04 · WHAT'S NEXT</div><h3>Our next chapter</h3><p>One day, we'll get to make memories beyond a screen. Until then, here's to every little step that brings us closer.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="letters">
+      <div class="wrap letter-wrap">
+        <div class="section-head"><div class="eyebrow">open whenever you need</div><h2>Letters for You 💌</h2><p>A small reminder that you don't have to be cheerful or have everything figured out to be cared for.</p></div>
+        <button class="envelope" id="openLetter" aria-expanded="false" aria-controls="letterText" type="button">💌<span>tap to open</span></button>
+        <div class="letter" id="letterText">Hi, boii.
+
+Astig tiba? I created this website dedicated to you. Like, WOW. I never imagined myself na gagawin ko 'to for someone, but here I am, making an entire website just for you.
+
+Pero boi, the main reason bakit ginawa ko 'to is to say thank you.
+
+Thank you for making me feel like the first option when I never felt like one. Thank you for being the first person I look forward to talking to whenever I open my phone. Thank you for making me smile, even on days when things aren't going well. And of course, thank you for simply being you.
+
+Pero boi, I also want to say sorry.
+
+I'm sorry for not being the perfect manliligaw. Sorry if matampuhin ako, kahit minsan sa mga bagay na hindi naman dapat ikatampo. Sorry if there are times when I let my emotions get the best of me. And I'm sorry for having so many insecurities that sometimes, even you get affected by them.
+
+I know I still have a lot to learn. I know there are things about myself that I need to work on, and I don't want you to feel like you always have to adjust just to accommodate me. I want to become someone who can understand you better, communicate properly, and love you without making you feel like you're doing something wrong.
+
+And although we're still miles apart, I hope this little website makes you feel how much you mean to me.
+
+I made this with you in mind, boi. Every little section, every word, and every surprise is a reminder that somewhere in this big world, there's a boy who is genuinely happy that he met you.
+
+So, welcome to your little corner of the internet.
+
+This one's yours, Loveyy ko. Always remember that you're appreciated, you're valued, and you're loved. Hanggang Dulo, Walang Iwanan!
+
+— Your boii, Love ♡</div>
+      </div>
+    </section>
+
+    <section id="reasons">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">a growing list</div><h2>Reasons I Love You 🌱</h2><p>Tap a card. You can edit these reasons in the website file to make every one personal.</p></div>
+        <div class="reasons" id="reasonsGrid">
+          <article class="reason">01 <small>Because you are you. No explanation needed.</small></article>
+          <article class="reason">02 <small>Because you are the fresh air I needed the most.</small></article>
+          <article class="reason">03 <small>Because of your humor that makes me fall harder.</small></article>
+          <article class="reason">04 <small>Because you are brave (it's sexy).</small></article>
+          <article class="reason">05 <small>Because you make the distance feel less.</small></article>
+          <article class="reason">06 <small>Because I look forward to the future of us.</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">little keepsakes</div><h2>Our Photo Garden 📸</h2><p>Little pieces of us, kept in one place. Tap any photo to take a closer look.</p></div>
+        <div class="gallery">
+          <button class="gallery-item side-photo" type="button" data-full="photos/memory-laptop.webp" aria-label="Open laptop memory"><img src="photos/memory-laptop.webp" alt="A photo of a laptop showing a video call"></button>
+          <button class="gallery-item conversation-photo" type="button" data-full="photos/our-conversation.webp" aria-label="Open our conversation"><img src="photos/our-conversation.webp" alt="A playful conversation screenshot"><span class="photo-caption">A conversation I'll keep coming back to 💬</span></button>
+          <button class="gallery-item side-photo" type="button" data-full="photos/memory-camera.webp" aria-label="Open camera memory"><img src="photos/memory-camera.webp" alt="A mirror photo holding a camera"></button>
+        </div>
+      </div>
+      <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lightbox-close" id="lightboxClose" aria-label="Close photo">×</button><img id="lightboxImage" src="" alt=""><p id="lightboxCaption"></p></div>
+    </section>
+
+    <section id="surprise">
+      <div class="wrap surprise panel">
+        <div class="eyebrow">a tiny happy button</div><h2>Need a little reminder? 🌻</h2>
+        <p>Press the button and let a random message find you.</p>
+        <div id="surpriseText">You're someone's favorite notification. 💚</div>
+        <button class="btn" id="surpriseBtn">Give me a reminder!</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>made for my boii, with lots of love · 2027 · <span ></span><br><span class="tiny">a little world, just for you ♡</span></footer>
+
+  <script>
+    const letterButton = document.getElementById('openLetter');
+    const letter = document.getElementById('letterText');
+    if (letterButton && letter) {
+      letterButton.addEventListener('click', () => {
+        const isOpen = letter.classList.toggle('show');
+        letterButton.setAttribute('aria-expanded', String(isOpen));
+        letterButton.querySelector('span').textContent = isOpen ? 'tap to close' : 'tap to open';
+        if (isOpen) {
+          window.setTimeout(() => letter.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+        }
+      });
+    }
+
+    function previewPhoto(event, input) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const box = input.parentElement;
+        box.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = e.target.result;
+        img.alt = 'Selected memory';
+        box.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    const messages = [
+      "You don't have to earn rest. Take a breath, boii. 💚",
+      "I'm glad our paths crossed. That's a pretty lovely thing.",
+      "One day, this distance will be a story we tell. 🌱",
+      "You are appreciated on your loud days and your quiet days.",
+      "Please remember to eat, rest, and be kind to yourself.",
+      "I'm cheering for you, even from my little corner of the world. 🍀",
+      "You make my days brighter just by being part of them."
+    ];
+    document.getElementById('surpriseBtn').addEventListener('click', () => {
+      const box = document.getElementById('surpriseText');
+      let next = messages[Math.floor(Math.random() * messages.length)];
+      box.textContent = next;
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    document.querySelectorAll('.gallery-item').forEach(item => item.addEventListener('click', () => {
+      lightboxImage.src = item.dataset.full;
+      lightboxImage.alt = item.querySelector('img').alt;
+      lightboxCaption.textContent = item.querySelector('.photo-caption')?.textContent || '';
+      lightbox.classList.add('open');
+    }));
+    function closeLightbox() { lightbox.classList.remove('open'); lightboxImage.src = ''; }
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLightbox(); });
+
+    
+  </script>
+</body>
+</html>
